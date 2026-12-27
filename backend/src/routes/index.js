@@ -1,8 +1,10 @@
 import { Router } from "express";
+import analyticsRoutes from "./analytics.routes.js";
 import authRoutes from "./auth.routes.js";
 import billRoutes from "./bill.routes.js";
 import inventoryRoutes from "./inventory.routes.js";
 import productRoutes from "./product.routes.js";
+import salesRoutes from "./sales.routes.js";
 import shopSettingsRoutes from "./shopSettings.routes.js";
 import userRoutes from "./user.routes.js";
 
@@ -18,5 +20,7 @@ router.use("/shop-settings", shopSettingsRoutes);
 router.use("/products", productRoutes);
 router.use("/bills", billRoutes);
 router.use("/inventory", inventoryRoutes);
+router.use("/sales", salesRoutes);
+router.use("/analytics", analyticsRoutes);
 
 export default router;
