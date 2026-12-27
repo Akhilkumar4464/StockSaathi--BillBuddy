@@ -2,6 +2,8 @@ import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { Layout } from "./components/Layout";
 import { ProtectedRoute } from "./components/ProtectedRoute";
 import { AuthProvider } from "./context/AuthContext";
+import { BillingPage } from "./pages/BillingPage";
+import { BillsHistoryPage } from "./pages/BillsHistoryPage";
 import { LoginPage } from "./pages/LoginPage";
 import { ModulePlaceholderPage } from "./pages/ModulePlaceholderPage";
 import { ProductsPage } from "./pages/ProductsPage";
@@ -17,26 +19,8 @@ export default function App() {
 
           <Route element={<ProtectedRoute />}>
             <Route element={<Layout />}>
-              <Route
-                path="/billing"
-                element={
-                  <ModulePlaceholderPage
-                    title="POS Billing"
-                    moduleName="Coming in Module 3"
-                    description="Cart, discounts, Indian GST (CGST+SGST), atomic stock deduction, and printable/PDF invoice."
-                  />
-                }
-              />
-              <Route
-                path="/bills"
-                element={
-                  <ModulePlaceholderPage
-                    title="Bills History"
-                    moduleName="Coming in Module 3"
-                    description="Search past invoices and reprint or download GST PDFs."
-                  />
-                }
-              />
+              <Route path="/billing" element={<BillingPage />} />
+              <Route path="/bills" element={<BillsHistoryPage />} />
               <Route path="/products" element={<ProductsPage />} />
 
               <Route element={<ProtectedRoute allowedRoles={["owner"]} />}>
