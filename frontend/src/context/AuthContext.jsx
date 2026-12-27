@@ -67,6 +67,17 @@ export function AuthProvider({ children }) {
     return data.user;
   };
 
+  const demoLogin = async (role = "owner") => {
+    const data = await apiRequest("/auth/demo-login", {
+      method: "POST",
+      body: JSON.stringify({ role }),
+    });
+    setStoredToken(data.token);
+    setUser(data.user);
+    setShopSettings(data.shopSettings);
+    return data.user;
+  };
+
   const logout = () => {
     setStoredToken(null);
     setUser(null);
@@ -82,6 +93,7 @@ export function AuthProvider({ children }) {
         loading,
         login,
         register,
+        demoLogin,
         setupOwner,
         logout,
         refreshMe,

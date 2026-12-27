@@ -3,6 +3,7 @@ import jwt from "jsonwebtoken";
 import { env } from "../config/env.js";
 import { ShopSetting } from "../models/ShopSetting.js";
 import { User } from "../models/User.js";
+import { DEMO_ACCOUNTS, ensureDemoAccounts } from "../services/demoAccounts.service.js";
 import { AppError } from "../utils/AppError.js";
 
 function signToken(user) {
@@ -14,7 +15,19 @@ function signToken(user) {
 export async function getSetupStatus(_req, res, next) {
   try {
     const userCount = await User.countDocuments();
-    res.json({ needsOwnerSetup: userCount === 0 });
+    res.json({
+      needsOwnerSetup: userCount === 0,
+      demoLoginEnabled: env.enableDemoLogin,
+      demoCredentials: env.enableDemoLogin
+        ? {
+            owner: { email: DEMO_ACCOUNTS.owner.email, password: DEMO_ACCOUNTS.owner.password },
+            cashier: {
+              email: DEMO_ACCOUNTS.cashier.email,
+              password: DEMO_ACCOUNTS.cashier.password,
+            },
+          }
+        : null,
+    });
   } catch (err) {
     next(err);
   }
@@ -126,6 +139,27 @@ export async function getMe(req, res, next) {
     res.json({
       user: req.user.toSafeObject(),
       shopSettings,
+    });
+  } catch (err) {
+    next(err);
+  }
+}
+
+export async function demoLogin(req, res, next) {
+  try {
+    if (!env.enableDemoLogin) {
+      throw new AppError("Demo login is disabled in this environment", 403, "DEMO_DISABLED");
+    }
+
+    const { role } = req.body;
+    const seeded = await ensureDemoAccounts();
+    const user = seeded[role];
+    const token = signToken(user);
+
+    res.json({
+      token,
+      user: user.toSafeObject(),
+      shopSettings: seeded.shopSettings,
     });
   } catch (err) {
     next(err);

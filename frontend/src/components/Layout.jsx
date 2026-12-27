@@ -68,7 +68,14 @@ export function Layout() {
 
         <div className="border-t border-border p-4">
           <div className="mb-3 rounded-lg border border-border bg-navy/60 px-3 py-2">
-            <p className="text-sm font-medium text-ink truncate">{user?.name}</p>
+            <div className="flex items-center justify-between gap-2">
+              <p className="text-sm font-medium text-ink truncate">{user?.name}</p>
+              {user?.isDemo && (
+                <span className="rounded bg-accent/15 px-1.5 py-0.5 text-[10px] font-semibold uppercase text-accent">
+                  Demo
+                </span>
+              )}
+            </div>
             <p className="text-xs text-muted capitalize">{user?.role} account</p>
           </div>
           <button onClick={logout} className="btn-secondary w-full">

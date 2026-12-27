@@ -4,6 +4,7 @@ import { ProtectedRoute } from "./components/ProtectedRoute";
 import { AuthProvider } from "./context/AuthContext";
 import { LoginPage } from "./pages/LoginPage";
 import { ModulePlaceholderPage } from "./pages/ModulePlaceholderPage";
+import { ProductsPage } from "./pages/ProductsPage";
 import { UsersPage } from "./pages/UsersPage";
 
 export default function App() {
@@ -36,16 +37,7 @@ export default function App() {
                   />
                 }
               />
-              <Route
-                path="/products"
-                element={
-                  <ModulePlaceholderPage
-                    title="Products & Stock"
-                    moduleName="Coming in Module 2"
-                    description="Product catalog with SKU search, category filters, pricing, GST slabs, and stock levels."
-                  />
-                }
-              />
+              <Route path="/products" element={<ProductsPage />} />
 
               <Route element={<ProtectedRoute allowedRoles={["owner"]} />}>
                 <Route

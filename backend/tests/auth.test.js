@@ -4,7 +4,19 @@ import jwt from "jsonwebtoken";
 import { env } from "../src/config/env.js";
 import { requireRole } from "../src/middleware/authorize.js";
 import { validate } from "../src/middleware/validate.js";
-import { createUserSchema, loginSchema, registerSchema, setupOwnerSchema } from "../src/validators/auth.schema.js";
+import {
+  createUserSchema,
+  demoLoginSchema,
+  loginSchema,
+  registerSchema,
+  setupOwnerSchema,
+} from "../src/validators/auth.schema.js";
+
+test("demoLoginSchema allows owner and cashier roles only", () => {
+  assert.equal(demoLoginSchema.parse({}).role, "owner");
+  assert.equal(demoLoginSchema.safeParse({ role: "cashier" }).success, true);
+  assert.equal(demoLoginSchema.safeParse({ role: "admin" }).success, false);
+});
 
 test("registerSchema allows owner and cashier roles and rejects other roles", () => {
   const owner = registerSchema.safeParse({

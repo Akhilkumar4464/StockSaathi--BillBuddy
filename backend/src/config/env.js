@@ -20,4 +20,7 @@ export const env = {
   geminiApiKey: process.env.GEMINI_API_KEY || "",
   geminiModel: process.env.GEMINI_MODEL || "gemini-2.5-flash",
   aiCacheTtlMinutes: Number(process.env.AI_CACHE_TTL_MINUTES || 30),
+  enableDemoLogin: process.env.ENABLE_DEMO_LOGIN
+    ? process.env.ENABLE_DEMO_LOGIN === "true"
+    : nodeEnv !== "production",
 };
