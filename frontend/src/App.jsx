@@ -4,6 +4,7 @@ import { ProtectedRoute } from "./components/ProtectedRoute";
 import { AuthProvider } from "./context/AuthContext";
 import { BillingPage } from "./pages/BillingPage";
 import { BillsHistoryPage } from "./pages/BillsHistoryPage";
+import { InventoryPage } from "./pages/InventoryPage";
 import { LoginPage } from "./pages/LoginPage";
 import { ModulePlaceholderPage } from "./pages/ModulePlaceholderPage";
 import { ProductsPage } from "./pages/ProductsPage";
@@ -34,16 +35,7 @@ export default function App() {
                     />
                   }
                 />
-                <Route
-                  path="/inventory"
-                  element={
-                    <ModulePlaceholderPage
-                      title="Inventory & Low-Stock Alerts"
-                      moduleName="Coming in Module 4"
-                      description="Stock-in entries, manual stock adjustments, movement logs, and reorder alerts."
-                    />
-                  }
-                />
+                <Route path="/inventory" element={<InventoryPage />} />
                 <Route path="/users" element={<UsersPage />} />
               </Route>
             </Route>
