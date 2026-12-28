@@ -4,9 +4,9 @@ import { ProtectedRoute } from "./components/ProtectedRoute";
 import { AuthProvider } from "./context/AuthContext";
 import { BillingPage } from "./pages/BillingPage";
 import { BillsHistoryPage } from "./pages/BillsHistoryPage";
+import { DashboardPage } from "./pages/DashboardPage";
 import { InventoryPage } from "./pages/InventoryPage";
 import { LoginPage } from "./pages/LoginPage";
-import { ModulePlaceholderPage } from "./pages/ModulePlaceholderPage";
 import { ProductsPage } from "./pages/ProductsPage";
 import { UsersPage } from "./pages/UsersPage";
 
@@ -25,16 +25,7 @@ export default function App() {
               <Route path="/products" element={<ProductsPage />} />
 
               <Route element={<ProtectedRoute allowedRoles={["owner"]} />}>
-                <Route
-                  path="/dashboard"
-                  element={
-                    <ModulePlaceholderPage
-                      title="Owner Dashboard & AI Insights"
-                      moduleName="Coming in Modules 5–7"
-                      description="Revenue, profit, Recharts trends, pandas demand forecast, and Gemini English/Hindi insights."
-                    />
-                  }
-                />
+                <Route path="/dashboard" element={<DashboardPage />} />
                 <Route path="/inventory" element={<InventoryPage />} />
                 <Route path="/users" element={<UsersPage />} />
               </Route>
