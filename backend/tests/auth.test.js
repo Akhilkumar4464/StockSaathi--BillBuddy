@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import jwt from "jsonwebtoken";
+import { isOriginAllowed } from "../src/app.js";
 import { env } from "../src/config/env.js";
 import { requireRole } from "../src/middleware/authorize.js";
 import { validate } from "../src/middleware/validate.js";
@@ -113,4 +114,15 @@ test("JWT signs and verifies subject and role", () => {
   const decoded = jwt.verify(token, env.jwtSecret);
   assert.equal(decoded.sub, "user123");
   assert.equal(decoded.role, "owner");
+});
+
+test("isOriginAllowed normalizes trailing slashes and supports Vercel preview wildcards", () => {
+  const raw = "https://stocksaathi-billbuddy-frontend*.vercel.app/,http://localhost:5173";
+  assert.equal(
+    isOriginAllowed("https://stocksaathi-billbuddy-frontend-fgehx1fkv.vercel.app", raw),
+    true
+  );
+  assert.equal(isOriginAllowed("https://stocksaathi-billbuddy-frontend.vercel.app", raw), true);
+  assert.equal(isOriginAllowed("http://localhost:5173", raw), true);
+  assert.equal(isOriginAllowed("https://evil-site.vercel.app", raw), false);
 });

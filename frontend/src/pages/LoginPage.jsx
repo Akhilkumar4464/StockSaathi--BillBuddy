@@ -251,6 +251,7 @@ export function LoginPage({ initialMode = "login" }) {
                 <input
                   name="email"
                   type="email"
+                  autoComplete="email"
                   required
                   value={form.email}
                   onChange={handleChange}
@@ -264,6 +265,7 @@ export function LoginPage({ initialMode = "login" }) {
                 <input
                   name="password"
                   type="password"
+                  autoComplete={isRegisterView || needsSetup ? "new-password" : "current-password"}
                   required
                   minLength={6}
                   value={form.password}
