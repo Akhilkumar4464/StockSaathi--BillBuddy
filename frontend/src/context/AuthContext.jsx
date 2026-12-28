@@ -18,7 +18,7 @@ export function AuthProvider({ children }) {
     }
 
     try {
-      const data = await apiRequest("api/auth/me");
+      const data = await apiRequest("/auth/me");
       setUser(data.user);
       setShopSettings(data.shopSettings);
     } catch {
@@ -35,7 +35,7 @@ export function AuthProvider({ children }) {
   }, [refreshMe]);
 
   const login = async (email, password) => {
-    const data = await apiRequest("api/auth/login", {
+    const data = await apiRequest("/auth/login", {
       method: "POST",
       body: JSON.stringify({ email, password }),
     });
@@ -46,7 +46,7 @@ export function AuthProvider({ children }) {
   };
 
   const setupOwner = async (payload) => {
-    const data = await apiRequest("api/auth/setup", {
+    const data = awaiRequest("/auth/setup", {
       method: "POST",
       body: JSON.stringify(payload),
     });
@@ -57,7 +57,7 @@ export function AuthProvider({ children }) {
   };
 
   const register = async (payload) => {
-    const data = await apiRequest("api/auth/register", {
+    const data = await apiRequest("/auth/register", {
       method: "POST",
       body: JSON.stringify(payload),
     });
@@ -68,7 +68,7 @@ export function AuthProvider({ children }) {
   };
 
   const demoLogin = async (role = "owner") => {
-    const data = await apiRequest("api/auth/demo-login", {
+    const data = await apiRequest("/auth/demo-login", {
       method: "POST",
       body: JSON.stringify({ role }),
     });
