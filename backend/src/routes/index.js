@@ -1,4 +1,5 @@
 import { Router } from "express";
+import aiRoutes from "./ai.routes.js";
 import analyticsRoutes from "./analytics.routes.js";
 import authRoutes from "./auth.routes.js";
 import billRoutes from "./bill.routes.js";
@@ -22,5 +23,6 @@ router.use("/bills", billRoutes);
 router.use("/inventory", inventoryRoutes);
 router.use("/sales", salesRoutes);
 router.use("/analytics", analyticsRoutes);
+router.use("/ai", aiRoutes);
 
 export default router;
