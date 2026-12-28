@@ -1,4 +1,7 @@
-const rawApiBase = (import.meta.env.VITE_API_URL || "http://localhost:5000/api").replace(/\/+$/, "");
+const rawApiBase = (import.meta.env.VITE_API_URL || "http://localhost:5000/api")
+  .trim()
+  .replace(/\/+$/, "")
+  .replace(/\/api(?:\/?api)+$/i, "/api");
 const API_BASE = rawApiBase.endsWith("/api") ? rawApiBase : `${rawApiBase}/api`;
 const TOKEN_KEY = "stocksaathi_token";
 
